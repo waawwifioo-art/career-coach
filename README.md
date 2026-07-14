@@ -35,6 +35,7 @@ cp -r career-coach ~/.claude/skills/career
 /career phase 8    # 直接进入简历优化
 /career resume     # 从上次中断处继续
 /career report     # 生成完整汇总报告
+/career pptx       # 生成 16 页精美 PPTX 演示文稿
 ```
 
 ## 12 阶段流程
@@ -53,6 +54,8 @@ cp -r career-coach ~/.claude/skills/career
 | 10 | Offer 对比 | 多 Offer 对比表（条件性） |
 | 11 | 风险分析 | 14 项风险 + 应对方案 |
 | 12 | 行动计划 | 7天/30天/90天/1年 |
+
+> 🎬 **全部 12 阶段完成后**，系统会自动询问是否将产出汇总为一份 **16 页精美 PPTX 演示文稿**（深色专业风格、16:9 宽屏、PowerPoint/WPS 可直接打开编辑），适合向他人展示或汇报。
 
 所有产出保存在 `~/.claude/career/`，支持断点恢复。
 
@@ -86,7 +89,9 @@ AI 以 10 重专业身份进行咨询：
 
 ```
 ~/.claude/skills/career/
-├── SKILL.md              # 角色、原则、路由（126 行）
+├── SKILL.md              # 角色、原则、路由 + PPTX 输出规范
+├── scripts/
+│   └── generate-pptx.mjs # PPTX 生成脚本（pptxgenjs + 深色设计系统）
 └── sections/             # 按需加载的 Phase 指令
     ├── output-format.md  # 输出格式 + 18 条规则
     ├── phase-01-collect.md
@@ -104,6 +109,7 @@ AI 以 10 重专业身份进行咨询：
 - 📊 **数据驱动**：WebSearch + 内建 12 行业薪资 fallback
 - 📝 **对话优先**：简历优化以对话为主，文件读取为辅
 - 🌐 **中文原生**：专为中国就业市场设计
+- 🎬 **PPTX 导出**：完成后自动生成 16 页精美演示文稿，可直接用 PowerPoint / WPS 编辑汇报
 
 ## 文件结构
 
